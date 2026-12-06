@@ -3,13 +3,13 @@ site_description: >-
   How Java and the JVM work, explained with diagrams and small runnable Java 21 examples:
   bytecode and JIT, memory, garbage collection, the memory model, locks, virtual threads,
   HashMap and String internals.
-site_author: Ajinkya Pawar
+site_author: Ajinkya Ashokrao Pawar
 site_url: https://invincible2511.github.io/java-internals-visual-guide/
 repo_url: https://github.com/invincible2511/java-internals-visual-guide
 repo_name: invincible2511/java-internals-visual-guide
 edit_uri: edit/main/docs/
 copyright: >-
-  Text CC BY 4.0, code MIT. Copyright &copy; 2026 Ajinkya Pawar.
+  Text CC BY 4.0, code MIT. Copyright &copy; 2026 Ajinkya Ashokrao Pawar.
 
 docs_dir: docs
 strict: true

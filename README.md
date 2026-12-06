@@ -65,4 +65,4 @@ Corrections, clearer explanations and better examples are welcome. See [CONTRIBU
 - Text and diagrams: [CC BY 4.0](LICENSE-TEXT)
 - Code in `examples/` and `scripts/`: [MIT](LICENSE-CODE)
 
-Copyright (c) 2026 Ajinkya Pawar.
+Copyright (c) 2026 Ajinkya Ashokrao Pawar.
