@@ -1,0 +1,77 @@
+site_name: Java Internals Visual Guide
+site_description: >-
+  How Java and the JVM work, explained with diagrams and small runnable Java 21 examples:
+  bytecode and JIT, memory, garbage collection, the memory model, locks, virtual threads,
+  HashMap and String internals.
+site_author: Ajinkya Pawar
+site_url: https://invincible2511.github.io/java-internals-visual-guide/
+repo_url: https://github.com/invincible2511/java-internals-visual-guide
+repo_name: invincible2511/java-internals-visual-guide
+edit_uri: edit/main/docs/
+copyright: >-
+  Text CC BY 4.0, code MIT. Copyright &copy; 2026 Ajinkya Pawar.
+
+docs_dir: docs
+strict: true
+
+theme:
+  name: material
+  features:
+    - navigation.instant
+    - navigation.footer
+    - navigation.top
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.action.edit
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+plugins:
+  - search
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: warn
+    unrecognized_links: warn
+
+nav:
+  - Home: index.md
+  - Chapters:
+      - chapters/01-how-java-code-runs.md
+      - chapters/02-jvm-memory-areas.md
+      - chapters/03-garbage-collection.md
+      - chapters/04-java-memory-model.md
+      - chapters/05-synchronized-and-locks.md
+      - chapters/06-virtual-threads.md
+      - chapters/07-executorservice-completablefuture.md
+      - chapters/08-hashmap-internals.md
+  - Running the examples: running-examples.md

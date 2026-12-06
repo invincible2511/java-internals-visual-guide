@@ -1,0 +1,31 @@
+---
+title: "Java internals explained visually: JVM, memory model, GC, virtual threads"
+description: "How Java and the JVM work, explained with diagrams and runnable Java 21 examples: bytecode and JIT, JVM memory, GC, memory model, locks and virtual threads."
+---
+
+# Java internals explained visually
+
+How Java and the JVM actually work, from `javac` to the JIT, from object headers to garbage collection, from `volatile` to virtual threads. Each chapter is a short explanation with diagrams, a small Java 21 program that shows the behaviour on your own machine, the misconceptions it clears up, and links to the specifications and JEPs behind it.
+
+It is written for backend engineers who use Java every day and want an accurate mental model of what happens underneath, without reading HotSpot source code. It is not a list of interview questions.
+
+## Chapters
+
+| # | Chapter | What you will see |
+|---|---------|-------------------|
+| 1 | [How Java code runs: javac, bytecode, class loading and the JIT](chapters/01-how-java-code-runs.md) | Bytecode from `javap`, class loaders, C1/C2 tiers in a live compilation log |
+| 2 | [JVM memory areas explained: heap, stack, metaspace and object layout](chapters/02-jvm-memory-areas.md) | Memory pools of a running JVM and measured object sizes |
+| 3 | [How Java garbage collection works: generations, G1 and ZGC](chapters/03-garbage-collection.md) | Annotated `-Xlog:gc` output from G1 and generational ZGC |
+| 4 | [Java memory model explained: happens-before, volatile and safe publication](chapters/04-java-memory-model.md) | A loop that never sees a write, and a reordering caught in the act |
+| 5 | [How synchronized and locks work in Java](chapters/05-synchronized-and-locks.md) | Lost updates fixed five ways, and the JVM finding a deadlock |
+| 6 | [Java virtual threads explained: carrier threads, mounting and pinning](chapters/06-virtual-threads.md) | Virtual threads changing carriers, and pinning slowing them down |
+| 7 | [How ExecutorService and CompletableFuture work](chapters/07-executorservice-completablefuture.md) | Which thread runs each stage, and where exceptions go |
+| 8 | [How HashMap works internally: buckets, resize, treeification](chapters/08-hashmap-internals.md) | A live trace of resizes and treeification, and `ConcurrentHashMap` |
+
+## Conventions
+
+- Everything targets **Java 21**, a long-term-support release, on **HotSpot**, the JVM in OpenJDK builds. Where later releases change the picture, the chapter says so.
+- Output shown in a chapter was produced by the example on one machine (OpenJDK 21.0.2, Windows, 12 logical CPUs). Your numbers will differ; the shape should not.
+- Where a diagram or explanation leaves out important detail, it says it is simplified.
+
+The examples live in the [`examples/` directory on GitHub](https://github.com/invincible2511/java-internals-visual-guide/tree/main/examples). See [Running the examples](running-examples.md).

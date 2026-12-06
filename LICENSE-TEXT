@@ -1,0 +1,15 @@
+Copyright (c) 2026 Ajinkya Pawar
+
+The written content of this repository (the Markdown files under docs/, README.md
+and CONTRIBUTING.md, and the diagrams embedded in them) is licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+You may share and adapt the material for any purpose, including commercially,
+as long as you give appropriate credit, provide a link to the license, and
+indicate if changes were made.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary:           https://creativecommons.org/licenses/by/4.0/
+
+Source code (everything under examples/ and scripts/, and the workflow and
+configuration files) is licensed separately under the MIT License; see LICENSE-CODE.

@@ -1,0 +1,68 @@
+# Java internals explained: JVM, memory model, garbage collection and virtual threads (Java 21)
+
+A visual guide to how Java and the JVM work under the hood: how Java code is compiled to bytecode and JIT-compiled, the JVM memory areas and object layout, how garbage collection works in G1 and ZGC, the Java memory model (happens-before and `volatile`), how `synchronized` and locks work, Java 21 virtual threads and pinning, `ExecutorService` and `CompletableFuture`, and how `HashMap` works internally. Every chapter has Mermaid diagrams and a small runnable Java 21 program that shows the behaviour on your own machine.
+
+Read it as a website: **https://invincible2511.github.io/java-internals-visual-guide/**
+
+## Who it is for
+
+Backend engineers who write Java every day and want an accurate mental model of what happens underneath: why the first requests are slow, why a flag is never seen by another thread, what a GC log line means, when virtual threads help. It assumes you know the language. It is not an interview-question list, and it does not ask you to read HotSpot source code.
+
+## Chapters
+
+| # | Chapter | In one line |
+|---|---------|-------------|
+| 1 | [How Java code runs: javac, bytecode, class loading and the JIT](docs/chapters/01-how-java-code-runs.md) | From source to bytecode to C1 and C2 machine code, watched through `javap` and `-XX:+PrintCompilation`. |
+| 2 | [JVM memory areas explained: heap, stack, metaspace and object layout](docs/chapters/02-jvm-memory-areas.md) | Which memory belongs to what, and how many bytes an object really takes. |
+| 3 | [How Java garbage collection works: generations, G1 and ZGC](docs/chapters/03-garbage-collection.md) | Reachability, generations, G1 regions and generational ZGC, read from real `-Xlog:gc` output. |
+| 4 | [Java memory model explained: happens-before, volatile and safe publication](docs/chapters/04-java-memory-model.md) | Why a thread can miss a write forever, and the rules that prevent it. |
+| 5 | [How synchronized and locks work in Java: monitors, ReentrantLock and contention](docs/chapters/05-synchronized-and-locks.md) | Monitors, `ReentrantLock`, atomics and `LongAdder`, lost updates and deadlock detection. |
+| 6 | [Java virtual threads explained: carrier threads, mounting and pinning](docs/chapters/06-virtual-threads.md) | How virtual threads share carriers, and how `synchronized` pins them in JDK 21. |
+| 7 | [How ExecutorService and CompletableFuture work: threads, stages and errors](docs/chapters/07-executorservice-completablefuture.md) | Which thread runs each stage, and where exceptions disappear to. |
+| 8 | [How HashMap works internally in Java: buckets, resize, treeification and ConcurrentHashMap](docs/chapters/08-hashmap-internals.md) | A live trace of resizing and treeification, and what `ConcurrentHashMap` does differently. |
+
+Each chapter ends with common misconceptions, a few self-check questions with answers, and references to the JLS, the JVM specification, JEPs and Oracle's guides.
+
+## Scope and accuracy
+
+- Java 21 on HotSpot (the JVM in OpenJDK builds). Where a later JDK changes the picture, such as JEP 491 removing `synchronized` pinning in JDK 24, the chapter says so.
+- Output shown in the chapters was produced by the examples on one machine (OpenJDK 21.0.2). Timings and counts on yours will differ.
+- Simplifications are labelled as such. If you find a statement that is wrong, please open an issue.
+
+## Running the examples
+
+You need JDK 21 or later. Each example is one source file with no dependencies:
+
+```bash
+java examples/04-memory-model/VisibilityBug.java
+java -Djdk.virtualThreadScheduler.parallelism=1 examples/06-virtual-threads/Pinning.java
+```
+
+To compile and run all of them with the flags their chapters use (Git Bash on Windows):
+
+```bash
+./scripts/run-examples.sh
+```
+
+The [Running the examples](docs/running-examples.md) page lists the flags for each program. GitHub Actions runs the same script on every push.
+
+## Building the site locally
+
+```bash
+python -m venv .venv
+.venv/bin/pip install -r requirements-docs.txt     # .venv\Scripts\pip on Windows
+.venv/bin/mkdocs serve
+```
+
+The site is built with MkDocs Material from the `docs/` directory, which is also what GitHub shows, so there is one copy of every chapter.
+
+## Contributing
+
+Corrections, clearer explanations and better examples are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+- Text and diagrams: [CC BY 4.0](LICENSE-TEXT)
+- Code in `examples/` and `scripts/`: [MIT](LICENSE-CODE)
+
+Copyright (c) 2026 Ajinkya Pawar.

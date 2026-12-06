@@ -1,0 +1,55 @@
+---
+title: "Running the Java 21 examples"
+description: "How to run the runnable Java 21 examples for the JVM internals guide: single-file programs, the JVM flags each one uses, and the script used in CI."
+---
+
+# Running the examples
+
+Every example is a single Java 21 source file with no dependencies, in the [`examples/` directory](https://github.com/invincible2511/java-internals-visual-guide/tree/main/examples). You need a JDK 21 or later on your `PATH`.
+
+## One example
+
+Run a file directly with the source launcher:
+
+```bash
+cd examples/04-memory-model
+java VisibilityBug.java
+```
+
+For examples that look at JIT or GC behaviour, compiling first gives cleaner output, because the source launcher runs `javac` inside the same JVM:
+
+```bash
+javac -d out examples/01-bytecode-and-jit/TieredCompilation.java
+java -XX:+PrintCompilation -cp out TieredCompilation | grep "TieredCompilation::"
+```
+
+## Flags used by each example
+
+| Example | Run with |
+|---------|----------|
+| `01-bytecode-and-jit/BytecodeTour` | `javac -d out BytecodeTour.java && javap -c -p out/BytecodeTour.class` |
+| `01-bytecode-and-jit/ClassLoaders` | no flags; `-Xlog:class+load` to see every class loaded |
+| `01-bytecode-and-jit/TieredCompilation` | `-XX:+PrintCompilation`; compare with `-Xint` and `-XX:TieredStopAtLevel=1` |
+| `02-memory-areas/MemoryAreas` | no flags; try `-XX:+UseZGC` or `-XX:+UseSerialGC` |
+| `02-memory-areas/ObjectSizes` | no flags; try `-XX:-UseCompressedOops` and `-XX:-UseCompressedClassPointers` |
+| `02-memory-areas/StackDepth` | no flags; try `-Xss512k` |
+| `03-garbage-collection/AllocationChurn` | `-Xmx128m -Xlog:gc`; try `-XX:+UseZGC -XX:+ZGenerational` |
+| `04-memory-model/VisibilityBug` | no flags; compare with `-Xint` |
+| `04-memory-model/StoreBuffering` | no flags |
+| `05-locks/Counters`, `05-locks/DeadlockDetection` | no flags |
+| `06-virtual-threads/MountUnmount` | no flags |
+| `06-virtual-threads/Pinning` | `-Djdk.virtualThreadScheduler.parallelism=1`; add `-Djdk.tracePinnedThreads=short` to see where |
+| `07-executors/WhoRunsWhat`, `07-executors/LostExceptions` | no flags |
+| `08-hashmap/HashMapTrace` | `--add-opens java.base/java.util=ALL-UNNAMED` |
+| `08-hashmap/ConcurrentPuts` | no flags |
+
+## All examples
+
+`scripts/run-examples.sh` compiles every example with `-Xlint:all -Werror` and runs each with the flags above. It is what the GitHub Actions workflow runs. On Windows, run it from Git Bash.
+
+```bash
+./scripts/run-examples.sh        # everything
+./scripts/run-examples.sh 06     # only chapter 6
+```
+
+Several examples demonstrate races. They report what happened rather than asserting a particular outcome, because the point is that the outcome is not guaranteed.
