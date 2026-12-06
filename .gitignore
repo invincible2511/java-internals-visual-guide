@@ -1,0 +1,17 @@
+# Build output
+target/
+out/
+*.class
+*.log
+
+# Documentation site
+site/
+.venv/
+__pycache__/
+
+# Editors and OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
