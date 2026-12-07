@@ -74,4 +74,5 @@ nav:
       - chapters/06-virtual-threads.md
       - chapters/07-executorservice-completablefuture.md
       - chapters/08-hashmap-internals.md
+      - chapters/09-string-internals.md
   - Running the examples: running-examples.md

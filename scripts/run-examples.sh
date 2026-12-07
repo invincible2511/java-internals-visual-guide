@@ -30,6 +30,10 @@ examples=(
   "07-executors|LostExceptions|"
   "08-hashmap|HashMapTrace|--add-opens java.base/java.util=ALL-UNNAMED"
   "08-hashmap|ConcurrentPuts|"
+  "09-strings|StringLayout|--add-opens java.base/java.lang=ALL-UNNAMED"
+  "09-strings|StringPool|"
+  "09-strings|Deduplication|--add-opens java.base/java.lang=ALL-UNNAMED"
+  "09-strings|Deduplication|--add-opens java.base/java.lang=ALL-UNNAMED -XX:+UseStringDeduplication"
 )
 
 java -version 2>&1 | head -1
