@@ -34,6 +34,10 @@ examples=(
   "09-strings|StringPool|"
   "09-strings|Deduplication|--add-opens java.base/java.lang=ALL-UNNAMED"
   "09-strings|Deduplication|--add-opens java.base/java.lang=ALL-UNNAMED -XX:+UseStringDeduplication"
+  "10-exceptions|TryCatchFinally|"
+  "10-exceptions|ExceptionCost|"
+  "10-exceptions|FastThrow|"
+  "10-exceptions|FastThrow|-XX:-OmitStackTraceInFastThrow"
 )
 
 java -version 2>&1 | head -1

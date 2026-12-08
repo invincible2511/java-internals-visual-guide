@@ -22,6 +22,7 @@ It is written for backend engineers who use Java every day and want an accurate 
 | 7 | [How ExecutorService and CompletableFuture work](chapters/07-executorservice-completablefuture.md) | Which thread runs each stage, and where exceptions go |
 | 8 | [How HashMap works internally: buckets, resize, treeification](chapters/08-hashmap-internals.md) | A live trace of resizes and treeification, and `ConcurrentHashMap` |
 | 9 | [How Java strings work internally: compact strings, the string pool, deduplication](chapters/09-string-internals.md) | Each string's encoding and size, pooled identities, arrays shared by the GC |
+| 10 | [How Java exceptions work internally: exception tables, stack traces and their cost](chapters/10-exceptions-and-stack-traces.md) | The exception table `javac` writes, exception cost by stack depth, and stack traces disappearing in hot code |
 
 ## Conventions
 

@@ -45,6 +45,9 @@ java -XX:+PrintCompilation -cp out TieredCompilation | grep "TieredCompilation::
 | `09-strings/StringLayout` | `--add-opens java.base/java.lang=ALL-UNNAMED`; try `-XX:-CompactStrings` |
 | `09-strings/StringPool` | no flags; add `-XX:+PrintStringTableStatistics` to see the StringTable |
 | `09-strings/Deduplication` | `--add-opens java.base/java.lang=ALL-UNNAMED`, with and without `-XX:+UseStringDeduplication`; add `-Xlog:stringdedup` |
+| `10-exceptions/TryCatchFinally` | no flags; `javac -d out TryCatchFinally.java && javap -c -p out/TryCatchFinally.class` for the exception tables |
+| `10-exceptions/ExceptionCost` | no flags; try `-XX:MaxJavaStackTraceDepth=50` |
+| `10-exceptions/FastThrow` | no flags, then `-XX:-OmitStackTraceInFastThrow` |
 
 ## All examples
 

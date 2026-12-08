@@ -270,3 +270,5 @@ Each `+=` is a separate concatenation that must produce a new `String` containin
 - [`stringTable.cpp` source, OpenJDK 21 (StringTable)](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/hotspot/share/classfile/stringTable.cpp)
 - [`stringDedup.hpp` source, OpenJDK 21 (deduplication design notes)](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/hotspot/share/gc/shared/stringdedup/stringDedup.hpp)
 - [`globals.hpp` source, OpenJDK 21 (`StringTableSize` default)](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/hotspot/share/runtime/globals.hpp)
+
+Next: [How Java exceptions work internally](10-exceptions-and-stack-traces.md) follows an exception from the exception table `javac` writes to the stack trace in a log, and shows what each step costs.
