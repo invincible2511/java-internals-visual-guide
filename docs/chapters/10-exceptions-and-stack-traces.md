@@ -112,7 +112,7 @@ With `try`/`finally` the cause of the failure is lost and only the follow-up err
 Every constructor of `Throwable` calls `fillInStackTrace()`, unless a subclass passes `writableStackTrace = false` to the protected four-argument constructor. So the stack trace describes where the exception object was **created**, not where it was thrown. Usually that is the same line, because most code writes `throw new ...`.
 
 ```mermaid
-flowchart LR
+flowchart TD
     new(["new RuntimeException()"]) --> fill["Throwable constructor calls<br/>fillInStackTrace()"]
     fill --> walk["the JVM walks the thread's stack:<br/>method + bytecode index per frame,<br/>at most MaxJavaStackTraceDepth"]
     walk --> bt[("backtrace:<br/>compact internal arrays")]
