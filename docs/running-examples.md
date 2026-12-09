@@ -48,6 +48,8 @@ java -XX:+PrintCompilation -cp out TieredCompilation | grep "TieredCompilation::
 | `10-exceptions/TryCatchFinally` | no flags; `javac -d out TryCatchFinally.java && javap -c -p out/TryCatchFinally.class` for the exception tables |
 | `10-exceptions/ExceptionCost` | no flags; try `-XX:MaxJavaStackTraceDepth=50` |
 | `10-exceptions/FastThrow` | no flags, then `-XX:-OmitStackTraceInFastThrow` |
+| `11-lambdas/LambdaCapture` | no flags, then `-XX:+UnlockDiagnosticVMOptions -XX:+ShowHiddenFrames`; `javac -d out LambdaCapture.java && javap -c -p out/LambdaCapture.class` for the bytecode; add `-Djdk.invoke.LambdaMetafactory.dumpProxyClassFiles` to write the generated classes to disk |
+| `11-lambdas/LambdaLinkage` | no flags; add `-Xlog:class+load` to see each generated class defined |
 
 ## All examples
 

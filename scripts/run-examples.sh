@@ -38,6 +38,9 @@ examples=(
   "10-exceptions|ExceptionCost|"
   "10-exceptions|FastThrow|"
   "10-exceptions|FastThrow|-XX:-OmitStackTraceInFastThrow"
+  "11-lambdas|LambdaCapture|"
+  "11-lambdas|LambdaCapture|-XX:+UnlockDiagnosticVMOptions -XX:+ShowHiddenFrames"
+  "11-lambdas|LambdaLinkage|"
 )
 
 java -version 2>&1 | head -1

@@ -313,3 +313,5 @@ The `Throwable` version captures up to 1,024 frames and converts every one of th
 - [`javaClasses.cpp` source, OpenJDK 21 (`java_lang_Throwable::fill_in_stack_trace`)](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/hotspot/share/classfile/javaClasses.cpp)
 - [`graphKit.cpp` source, OpenJDK 21 (`GraphKit::builtin_throw`, preallocated exceptions)](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/hotspot/share/opto/graphKit.cpp)
 - [`globals.hpp` source, OpenJDK 21 (`OmitStackTraceInFastThrow`, `MaxJavaStackTraceDepth`)](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/hotspot/share/runtime/globals.hpp)
+
+Next: [How Java lambdas work internally](11-lambdas-and-method-references.md) follows a lambda from the `lambda$` method `javac` writes to the hidden class generated on its first evaluation, and explains the `lambda$` frames in stack traces.

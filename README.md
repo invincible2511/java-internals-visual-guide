@@ -1,6 +1,6 @@
 # Java internals explained: JVM, memory model, garbage collection and virtual threads (Java 21)
 
-A visual guide to how Java and the JVM work under the hood: how Java code is compiled to bytecode and JIT-compiled, the JVM memory areas and object layout, how garbage collection works in G1 and ZGC, the Java memory model (happens-before and `volatile`), how `synchronized` and locks work, Java 21 virtual threads and pinning, `ExecutorService` and `CompletableFuture`, how `HashMap` works internally, how strings are stored, pooled, deduplicated and concatenated, and how exceptions and stack traces work and what they cost. Every chapter has Mermaid diagrams and a small runnable Java 21 program that shows the behaviour on your own machine.
+A visual guide to how Java and the JVM work under the hood: how Java code is compiled to bytecode and JIT-compiled, the JVM memory areas and object layout, how garbage collection works in G1 and ZGC, the Java memory model (happens-before and `volatile`), how `synchronized` and locks work, Java 21 virtual threads and pinning, `ExecutorService` and `CompletableFuture`, how `HashMap` works internally, how strings are stored, pooled, deduplicated and concatenated, how exceptions and stack traces work and what they cost, and how lambdas and method references are linked through `invokedynamic`. Every chapter has Mermaid diagrams and a small runnable Java 21 program that shows the behaviour on your own machine.
 
 Read it as a website: **https://invincible2511.github.io/java-internals-visual-guide/**
 
@@ -22,6 +22,7 @@ Backend engineers who write Java every day and want an accurate mental model of 
 | 8 | [How HashMap works internally in Java: buckets, resize, treeification and ConcurrentHashMap](docs/chapters/08-hashmap-internals.md) | A live trace of resizing and treeification, and what `ConcurrentHashMap` does differently. |
 | 9 | [How Java strings work internally: compact strings, the string pool, deduplication and concatenation](docs/chapters/09-string-internals.md) | Latin-1 or UTF-16 per string, what `intern()` and the GC share, and what `+=` in a loop costs. |
 | 10 | [How Java exceptions work internally: exception tables, stack traces and their cost](docs/chapters/10-exceptions-and-stack-traces.md) | Exception tables and `finally` in bytecode, what capturing a stack trace costs, `StackWalker`, and why traces vanish from production logs. |
+| 11 | [How Java lambdas work internally: invokedynamic, LambdaMetafactory and hidden classes](docs/chapters/11-lambdas-and-method-references.md) | The `lambda$` methods `javac` writes, the hidden class generated on first use, which lambdas allocate, and when a method reference evaluates its receiver. |
 
 Each chapter ends with common misconceptions, a few self-check questions with answers, and references to the JLS, the JVM specification, JEPs and Oracle's guides.
 
