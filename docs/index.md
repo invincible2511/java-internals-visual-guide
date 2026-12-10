@@ -24,6 +24,7 @@ It is written for backend engineers who use Java every day and want an accurate 
 | 9 | [How Java strings work internally: compact strings, the string pool, deduplication](chapters/09-string-internals.md) | Each string's encoding and size, pooled identities, arrays shared by the GC |
 | 10 | [How Java exceptions work internally: exception tables, stack traces and their cost](chapters/10-exceptions-and-stack-traces.md) | The exception table `javac` writes, exception cost by stack depth, and stack traces disappearing in hot code |
 | 11 | [How Java lambdas work internally: invokedynamic, LambdaMetafactory and hidden classes](chapters/11-lambdas-and-method-references.md) | The generated class behind each lambda, what linking costs, which lambdas allocate, and lambdas in stack traces |
+| 12 | [How Java records, sealed types and pattern switch work internally: ObjectMethods, PermittedSubclasses and typeSwitch](chapters/12-records-sealed-and-pattern-switch.md) | Record methods as `invokedynamic`, sealed types in the class file, and how a pattern `switch` compiles |
 
 ## Conventions
 

@@ -41,6 +41,8 @@ examples=(
   "11-lambdas|LambdaCapture|"
   "11-lambdas|LambdaCapture|-XX:+UnlockDiagnosticVMOptions -XX:+ShowHiddenFrames"
   "11-lambdas|LambdaLinkage|"
+  "12-records-sealed-switch|RecordInternals|"
+  "12-records-sealed-switch|PatternSwitch|"
 )
 
 java -version 2>&1 | head -1

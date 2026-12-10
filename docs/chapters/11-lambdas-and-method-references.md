@@ -310,6 +310,10 @@ No. The generated classes do not override `equals` or `hashCode`, so equality is
 
 </details>
 
+## What next
+
+Chapter 12, [How Java records, sealed types and pattern switch work internally](12-records-sealed-and-pattern-switch.md), covers the next set of language features that compile to `invokedynamic`.
+
 ## References
 
 - [The Java Language Specification, Java SE 21, section 15.27: Lambda Expressions](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.27) (sections [15.27.2: Lambda Body](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.27.2) and [15.27.4: Run-Time Evaluation of Lambda Expressions](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.27.4))
