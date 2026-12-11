@@ -43,6 +43,9 @@ examples=(
   "11-lambdas|LambdaLinkage|"
   "12-records-sealed-switch|RecordInternals|"
   "12-records-sealed-switch|PatternSwitch|"
+  "13-jit-inlining-escape|InliningAndDeopt|"
+  "13-jit-inlining-escape|EscapeAnalysis|"
+  "13-jit-inlining-escape|EscapeAnalysis|-XX:-DoEscapeAnalysis"
 )
 
 java -version 2>&1 | head -1

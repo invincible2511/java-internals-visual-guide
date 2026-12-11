@@ -178,6 +178,8 @@ No. `a == b` is `false` and `a.equals(b)` is `true`. Records give value-based eq
 
 </details>
 
+Next: [chapter 13](13-jit-inlining-and-escape-analysis.md) looks at what the JIT does with hot code: inlining, deoptimization and escape analysis.
+
 ## References
 
 - [The Java Language Specification, Java SE 21, section 8.10: Record Classes](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.10)

@@ -78,4 +78,5 @@ nav:
       - chapters/10-exceptions-and-stack-traces.md
       - chapters/11-lambdas-and-method-references.md
       - chapters/12-records-sealed-and-pattern-switch.md
+      - chapters/13-jit-inlining-and-escape-analysis.md
   - Running the examples: running-examples.md

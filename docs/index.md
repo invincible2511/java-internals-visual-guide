@@ -25,6 +25,7 @@ It is written for backend engineers who use Java every day and want an accurate 
 | 10 | [How Java exceptions work internally: exception tables, stack traces and their cost](chapters/10-exceptions-and-stack-traces.md) | The exception table `javac` writes, exception cost by stack depth, and stack traces disappearing in hot code |
 | 11 | [How Java lambdas work internally: invokedynamic, LambdaMetafactory and hidden classes](chapters/11-lambdas-and-method-references.md) | The generated class behind each lambda, what linking costs, which lambdas allocate, and lambdas in stack traces |
 | 12 | [How Java records, sealed types and pattern switch work internally: ObjectMethods, PermittedSubclasses and typeSwitch](chapters/12-records-sealed-and-pattern-switch.md) | Record methods as `invokedynamic`, sealed types in the class file, and how a pattern `switch` compiles |
+| 13 | [How the HotSpot JIT inlines, deoptimizes and removes allocations: PrintInlining, made not entrant and escape analysis](chapters/13-jit-inlining-and-escape-analysis.md) | Inlining verdicts, deoptimization and `made not entrant`, and escape analysis with scalar replacement |
 
 ## Conventions
 

@@ -52,6 +52,8 @@ java -XX:+PrintCompilation -cp out TieredCompilation | grep "TieredCompilation::
 | `11-lambdas/LambdaLinkage` | no flags; add `-Xlog:class+load` to see each generated class defined |
 | `12-records-sealed-switch/RecordInternals` | no flags; `javac -d out RecordInternals.java && javap -v -p 'out/RecordInternals$Point.class'` for the `Record` attribute and bootstrap methods |
 | `12-records-sealed-switch/PatternSwitch` | no flags; `javap -c -p out/PatternSwitch.class` for `typeSwitch` and the `tableswitch` |
+| `13-jit-inlining-escape/InliningAndDeopt` | no flags, then `-XX:+PrintCompilation`, then `-XX:+UnlockDiagnosticVMOptions -XX:+PrintInlining` |
+| `13-jit-inlining-escape/EscapeAnalysis` | no flags, then `-XX:-DoEscapeAnalysis`; try `-Xint` |
 
 ## All examples
 

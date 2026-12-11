@@ -24,6 +24,7 @@ Backend engineers who write Java every day and want an accurate mental model of 
 | 10 | [How Java exceptions work internally: exception tables, stack traces and their cost](docs/chapters/10-exceptions-and-stack-traces.md) | Exception tables and `finally` in bytecode, what capturing a stack trace costs, `StackWalker`, and why traces vanish from production logs. |
 | 11 | [How Java lambdas work internally: invokedynamic, LambdaMetafactory and hidden classes](docs/chapters/11-lambdas-and-method-references.md) | The `lambda$` methods `javac` writes, the hidden class generated on first use, which lambdas allocate, and when a method reference evaluates its receiver. |
 | 12 | [How Java records, sealed types and pattern switch work internally: ObjectMethods, PermittedSubclasses and typeSwitch](docs/chapters/12-records-sealed-and-pattern-switch.md) | Why record methods are one `invokedynamic`, the `PermittedSubclasses` check at load time, and how a pattern `switch` becomes `typeSwitch` plus `tableswitch`. |
+| 13 | [How the HotSpot JIT inlines, deoptimizes and removes allocations: PrintInlining, made not entrant and escape analysis](docs/chapters/13-jit-inlining-and-escape-analysis.md) | How C2 inlines hot methods, why compiled code is made not entrant when an assumption breaks, and how escape analysis removes allocations, with `PrintInlining` and allocated-bytes output. |
 
 Each chapter ends with common misconceptions, a few self-check questions with answers, and references to the JLS, the JVM specification, JEPs and Oracle's guides.
 
