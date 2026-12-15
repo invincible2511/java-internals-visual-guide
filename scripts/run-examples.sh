@@ -46,6 +46,8 @@ examples=(
   "13-jit-inlining-escape|InliningAndDeopt|"
   "13-jit-inlining-escape|EscapeAnalysis|"
   "13-jit-inlining-escape|EscapeAnalysis|-XX:-DoEscapeAnalysis"
+  "14-reflection-handles|InvokePaths|"
+  "14-reflection-handles|VarHandleModes|"
 )
 
 java -version 2>&1 | head -1

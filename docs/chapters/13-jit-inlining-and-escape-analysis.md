@@ -161,3 +161,5 @@ Timestamps, compile ids and line order from `PrintCompilation`. The tier and `ma
 - [`escape.cpp` source, OpenJDK 21 (C2 escape analysis, `ConnectionGraph`)](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/hotspot/share/opto/escape.cpp)
 - [`bytecodeInfo.cpp` source, OpenJDK 21 (inlining decisions, `InlineTree`)](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/hotspot/share/opto/bytecodeInfo.cpp)
 - [`deoptimization.cpp` source, OpenJDK 21 (uncommon traps and deoptimization)](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/hotspot/share/runtime/deoptimization.cpp)
+
+Next: [chapter 14](14-reflection-methodhandles-varhandles.md) looks at reflection, method handles and VarHandles, the dynamic call machinery behind lambdas.

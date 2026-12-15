@@ -54,6 +54,8 @@ java -XX:+PrintCompilation -cp out TieredCompilation | grep "TieredCompilation::
 | `12-records-sealed-switch/PatternSwitch` | no flags; `javap -c -p out/PatternSwitch.class` for `typeSwitch` and the `tableswitch` |
 | `13-jit-inlining-escape/InliningAndDeopt` | no flags, then `-XX:+PrintCompilation`, then `-XX:+UnlockDiagnosticVMOptions -XX:+PrintInlining` |
 | `13-jit-inlining-escape/EscapeAnalysis` | no flags, then `-XX:-DoEscapeAnalysis`; try `-Xint` |
+| `14-reflection-handles/InvokePaths` | no flags; the last block is machine-dependent timing |
+| `14-reflection-handles/VarHandleModes` | no flags |
 
 ## All examples
 
