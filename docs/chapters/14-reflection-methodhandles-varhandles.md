@@ -201,3 +201,5 @@ It throws `UnsupportedOperationException`, because a final field only supports t
 - [`DirectMethodHandleAccessor.java` source, OpenJDK 21](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/java.base/share/classes/jdk/internal/reflect/DirectMethodHandleAccessor.java)
 - [`MethodHandles.java` source, OpenJDK 21](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/java.base/share/classes/java/lang/invoke/MethodHandles.java)
 - [`VarHandle.java` source, OpenJDK 21](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/java.base/share/classes/java/lang/invoke/VarHandle.java)
+
+Next: [chapter 15](15-safepoints-and-handshakes.md) looks at safepoints and handshakes, how the JVM stops threads for GC and deoptimization and why one slow thread can delay them all.

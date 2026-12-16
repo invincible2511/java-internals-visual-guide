@@ -48,6 +48,9 @@ examples=(
   "13-jit-inlining-escape|EscapeAnalysis|-XX:-DoEscapeAnalysis"
   "14-reflection-handles|InvokePaths|"
   "14-reflection-handles|VarHandleModes|"
+  "15-safepoints|SafepointTrigger|-Xlog:safepoint -Xlog:handshake"
+  "15-safepoints|TimeToSafepoint|-XX:+UnlockDiagnosticVMOptions -XX:GuaranteedSafepointInterval=0 -Xlog:safepoint"
+  "15-safepoints|TimeToSafepoint|-XX:+UnlockDiagnosticVMOptions -XX:GuaranteedSafepointInterval=0 -XX:-UseCountedLoopSafepoints -XX:LoopStripMiningIter=0 -Xlog:safepoint"
 )
 
 java -version 2>&1 | head -1

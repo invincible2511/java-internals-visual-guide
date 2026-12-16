@@ -27,6 +27,7 @@ It is written for backend engineers who use Java every day and want an accurate 
 | 12 | [How Java records, sealed types and pattern switch work internally: ObjectMethods, PermittedSubclasses and typeSwitch](chapters/12-records-sealed-and-pattern-switch.md) | Record methods as `invokedynamic`, sealed types in the class file, and how a pattern `switch` compiles |
 | 13 | [How the HotSpot JIT inlines, deoptimizes and removes allocations: PrintInlining, made not entrant and escape analysis](chapters/13-jit-inlining-and-escape-analysis.md) | Inlining verdicts, deoptimization and `made not entrant`, and escape analysis with scalar replacement |
 | 14 | [How reflection, MethodHandles and VarHandles work: Method.invoke after JEP 416, invokeExact and VarHandle access modes](chapters/14-reflection-methodhandles-varhandles.md) | `Method.invoke` on method handles, `invokeExact` linkage and `VarHandle` access modes |
+| 15 | [How safepoints and handshakes work: polls in compiled code, time to safepoint, counted loops and JEP 312](chapters/15-safepoints-and-handshakes.md) | Safepoint polls, time to safepoint, counted loops and thread-local handshakes |
 
 ## Conventions
 

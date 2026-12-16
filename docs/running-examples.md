@@ -56,6 +56,8 @@ java -XX:+PrintCompilation -cp out TieredCompilation | grep "TieredCompilation::
 | `13-jit-inlining-escape/EscapeAnalysis` | no flags, then `-XX:-DoEscapeAnalysis`; try `-Xint` |
 | `14-reflection-handles/InvokePaths` | no flags; the last block is machine-dependent timing |
 | `14-reflection-handles/VarHandleModes` | no flags |
+| `15-safepoints/SafepointTrigger` | `-Xlog:safepoint -Xlog:handshake`; log numbers are machine-dependent |
+| `15-safepoints/TimeToSafepoint` | `-XX:+UnlockDiagnosticVMOptions -XX:GuaranteedSafepointInterval=0`, then add `-XX:-UseCountedLoopSafepoints -XX:LoopStripMiningIter=0`; the second run takes a few seconds |
 
 ## All examples
 
