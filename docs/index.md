@@ -28,6 +28,7 @@ It is written for backend engineers who use Java every day and want an accurate 
 | 13 | [How the HotSpot JIT inlines, deoptimizes and removes allocations: PrintInlining, made not entrant and escape analysis](chapters/13-jit-inlining-and-escape-analysis.md) | Inlining verdicts, deoptimization and `made not entrant`, and escape analysis with scalar replacement |
 | 14 | [How reflection, MethodHandles and VarHandles work: Method.invoke after JEP 416, invokeExact and VarHandle access modes](chapters/14-reflection-methodhandles-varhandles.md) | `Method.invoke` on method handles, `invokeExact` linkage and `VarHandle` access modes |
 | 15 | [How safepoints and handshakes work: polls in compiled code, time to safepoint, counted loops and JEP 312](chapters/15-safepoints-and-handshakes.md) | Safepoint polls, time to safepoint, counted loops and thread-local handshakes |
+| 16 | [How Class Data Sharing speeds up JVM startup: the default CDS archive, AppCDS, what is archived and Project Leyden](chapters/16-class-data-sharing-and-startup.md) | Default CDS archive, AppCDS, `-Xlog:class+load` and Project Leyden |
 
 ## Conventions
 

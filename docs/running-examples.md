@@ -58,6 +58,7 @@ java -XX:+PrintCompilation -cp out TieredCompilation | grep "TieredCompilation::
 | `14-reflection-handles/VarHandleModes` | no flags |
 | `15-safepoints/SafepointTrigger` | `-Xlog:safepoint -Xlog:handshake`; log numbers are machine-dependent |
 | `15-safepoints/TimeToSafepoint` | `-XX:+UnlockDiagnosticVMOptions -XX:GuaranteedSafepointInterval=0`, then add `-XX:-UseCountedLoopSafepoints -XX:LoopStripMiningIter=0`; the second run takes a few seconds |
+| `16-class-data-sharing/AppCds` | starts three child JVMs; writes a temporary archive under `target/cds` and deletes it; timings are machine-dependent |
 
 ## All examples
 

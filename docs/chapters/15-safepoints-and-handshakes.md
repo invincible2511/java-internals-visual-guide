@@ -178,3 +178,5 @@ It added thread-local handshakes, so the VM can run a callback on one thread or 
 - [`safepoint.cpp` source, OpenJDK 21](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/hotspot/share/runtime/safepoint.cpp)
 - [`handshake.cpp` source, OpenJDK 21](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/hotspot/share/runtime/handshake.cpp)
 - [`loopnode.cpp` source, OpenJDK 21 (counted loops and strip mining)](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/hotspot/share/opto/loopnode.cpp)
+
+Next: [chapter 16](16-class-data-sharing-and-startup.md) covers how Class Data Sharing cuts class loading cost at JVM startup.
