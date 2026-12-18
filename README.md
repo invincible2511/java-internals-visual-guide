@@ -28,6 +28,7 @@ Backend engineers who write Java every day and want an accurate mental model of 
 | 14 | [How reflection, MethodHandles and VarHandles work: Method.invoke after JEP 416, invokeExact and VarHandle access modes](docs/chapters/14-reflection-methodhandles-varhandles.md) | How `Method.invoke` runs on method handles since JEP 416, how `invokeExact` is linked, and what `VarHandle` access modes guarantee, with stack and result output. |
 | 15 | [How safepoints and handshakes work: polls in compiled code, time to safepoint, counted loops and JEP 312](docs/chapters/15-safepoints-and-handshakes.md) | How HotSpot brings threads to a safepoint, why a counted loop can delay it, and how handshakes and `-Xlog:safepoint` show it, with log output. |
 | 16 | [How Class Data Sharing speeds up JVM startup: the default CDS archive, AppCDS, what is archived and Project Leyden](docs/chapters/16-class-data-sharing-and-startup.md) | How the default and application CDS archives cut class loading at startup, with a program that builds one and `-Xlog:class+load` output. |
+| 17 | [How Java Flight Recorder works: thread-local buffers, chunks, custom events, RecordingFile and event streaming](docs/chapters/17-java-flight-recorder.md) | How JFR records events with low overhead, and a program that records a custom event, reads it back and streams it. |
 
 Each chapter ends with common misconceptions, a few self-check questions with answers, and references to the JLS, the JVM specification, JEPs and Oracle's guides.
 

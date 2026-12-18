@@ -152,3 +152,5 @@ No. It stores class metadata and some heap objects. The program still starts in 
 - [Project Leyden](https://openjdk.org/projects/leyden/)
 - [`filemap.cpp` source, OpenJDK 21 (archive header and validation)](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/hotspot/share/cds/filemap.cpp)
 - [`dynamicArchive.cpp` source, OpenJDK 21](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/hotspot/share/cds/dynamicArchive.cpp)
+
+Next: [chapter 17](17-java-flight-recorder.md) covers how Java Flight Recorder records, stores and streams events with low overhead.

@@ -59,6 +59,7 @@ java -XX:+PrintCompilation -cp out TieredCompilation | grep "TieredCompilation::
 | `15-safepoints/SafepointTrigger` | `-Xlog:safepoint -Xlog:handshake`; log numbers are machine-dependent |
 | `15-safepoints/TimeToSafepoint` | `-XX:+UnlockDiagnosticVMOptions -XX:GuaranteedSafepointInterval=0`, then add `-XX:-UseCountedLoopSafepoints -XX:LoopStripMiningIter=0`; the second run takes a few seconds |
 | `16-class-data-sharing/AppCds` | starts three child JVMs; writes a temporary archive under `target/cds` and deletes it; timings are machine-dependent |
+| `17-flight-recorder/CustomEvents` | no flags; writes a temporary recording under `target/jfr` and deletes it |
 
 ## All examples
 
