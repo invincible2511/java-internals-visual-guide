@@ -83,4 +83,5 @@ nav:
       - chapters/15-safepoints-and-handshakes.md
       - chapters/16-class-data-sharing-and-startup.md
       - chapters/17-java-flight-recorder.md
+      - chapters/18-off-heap-memory.md
   - Running the examples: running-examples.md

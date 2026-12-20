@@ -184,3 +184,7 @@ When you want to react to events while the program runs, for example to export m
 - [`jfrEvent.hpp` source, OpenJDK 21](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/hotspot/share/jfr/recorder/service/jfrEvent.hpp)
 - [JFR storage (buffers) sources, OpenJDK 21](https://github.com/openjdk/jdk/tree/jdk-21-ga/src/hotspot/share/jfr/recorder/storage)
 - [Default settings file `default.jfc`, OpenJDK 21](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/jdk.jfr/share/conf/jfr/default.jfc)
+
+## Next
+
+Chapter 18 covers memory outside the heap, which JFR and NMT both report on: [Off-heap memory in the JVM](18-off-heap-memory.md).

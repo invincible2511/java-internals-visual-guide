@@ -30,6 +30,7 @@ It is written for backend engineers who use Java every day and want an accurate 
 | 15 | [How safepoints and handshakes work: polls in compiled code, time to safepoint, counted loops and JEP 312](chapters/15-safepoints-and-handshakes.md) | Safepoint polls, time to safepoint, counted loops and thread-local handshakes |
 | 16 | [How Class Data Sharing speeds up JVM startup: the default CDS archive, AppCDS, what is archived and Project Leyden](chapters/16-class-data-sharing-and-startup.md) | Default CDS archive, AppCDS, `-Xlog:class+load` and Project Leyden |
 | 17 | [How Java Flight Recorder works: thread-local buffers, chunks, custom events, RecordingFile and event streaming](chapters/17-java-flight-recorder.md) | JFR buffers and chunks, custom events, `RecordingFile` and `RecordingStream` |
+| 18 | [Off-heap memory in the JVM: direct buffers, Cleaner, memory-mapped files, Native Memory Tracking and why RSS exceeds -Xmx](chapters/18-off-heap-memory.md) | Direct buffers, `MaxDirectMemorySize`, `Cleaner`, `FileChannel.map`, NMT |
 
 ## Conventions
 

@@ -53,6 +53,7 @@ examples=(
   "15-safepoints|TimeToSafepoint|-XX:+UnlockDiagnosticVMOptions -XX:GuaranteedSafepointInterval=0 -XX:-UseCountedLoopSafepoints -XX:LoopStripMiningIter=0 -Xlog:safepoint"
   "16-class-data-sharing|AppCds|"
   "17-flight-recorder|CustomEvents|"
+  "18-off-heap-memory|OffHeap|-XX:NativeMemoryTracking=summary -XX:MaxDirectMemorySize=64m"
 )
 
 java -version 2>&1 | head -1
