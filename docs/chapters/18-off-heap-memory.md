@@ -184,3 +184,5 @@ Start the JVM with `-XX:NativeMemoryTracking=summary`, run `jcmd <pid> VM.native
 - [`jcmd` command, JDK 21](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html)
 - [`Direct-X-Buffer.java.template` source, OpenJDK 21](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/java.base/share/classes/java/nio/Direct-X-Buffer.java.template)
 - [`Bits.java` (`reserveMemory`) source, OpenJDK 21](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/java.base/share/classes/java/nio/Bits.java)
+
+Next: [chapter 19, thread dumps and deadlock diagnosis](19-thread-dumps-and-deadlocks.md), on seeing what every thread is doing when a JVM hangs.

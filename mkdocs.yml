@@ -84,4 +84,5 @@ nav:
       - chapters/16-class-data-sharing-and-startup.md
       - chapters/17-java-flight-recorder.md
       - chapters/18-off-heap-memory.md
+      - chapters/19-thread-dumps-and-deadlocks.md
   - Running the examples: running-examples.md

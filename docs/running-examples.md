@@ -61,6 +61,7 @@ java -XX:+PrintCompilation -cp out TieredCompilation | grep "TieredCompilation::
 | `16-class-data-sharing/AppCds` | starts three child JVMs; writes a temporary archive under `target/cds` and deletes it; timings are machine-dependent |
 | `17-flight-recorder/CustomEvents` | no flags; writes a temporary recording under `target/jfr` and deletes it |
 | `18-off-heap-memory/OffHeap` | `-XX:NativeMemoryTracking=summary -XX:MaxDirectMemorySize=64m`; writes a temporary file under `target/offheap` and deletes it; the last line is machine-dependent |
+| `19-thread-dumps/DeadlockDiagnosis` | no flags; builds a deliberate deadlock between daemon threads and exits in about a second |
 
 ## All examples
 
