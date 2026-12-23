@@ -55,6 +55,7 @@ examples=(
   "17-flight-recorder|CustomEvents|"
   "18-off-heap-memory|OffHeap|-XX:NativeMemoryTracking=summary -XX:MaxDirectMemorySize=64m"
   "19-thread-dumps|DeadlockDiagnosis|"
+  "20-nio-selectors|SelectorEcho|"
 )
 
 java -version 2>&1 | head -1

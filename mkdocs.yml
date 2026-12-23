@@ -85,4 +85,5 @@ nav:
       - chapters/17-java-flight-recorder.md
       - chapters/18-off-heap-memory.md
       - chapters/19-thread-dumps-and-deadlocks.md
+      - chapters/20-nio-selectors.md
   - Running the examples: running-examples.md

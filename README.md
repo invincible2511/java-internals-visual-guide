@@ -31,6 +31,7 @@ Backend engineers who write Java every day and want an accurate mental model of 
 | 17 | [How Java Flight Recorder works: thread-local buffers, chunks, custom events, RecordingFile and event streaming](docs/chapters/17-java-flight-recorder.md) | How JFR records events with low overhead, and a program that records a custom event, reads it back and streams it. |
 | 18 | [Off-heap memory in the JVM: direct buffers, Cleaner, memory-mapped files, Native Memory Tracking and why RSS exceeds -Xmx](docs/chapters/18-off-heap-memory.md) | How direct buffers are limited and freed, mapped files, NMT, and a program that shows each. |
 | 19 | [Thread dumps and deadlock diagnosis in Java: Thread.State, jcmd Thread.print, ThreadMXBean.findDeadlockedThreads and virtual threads](docs/chapters/19-thread-dumps-and-deadlocks.md) | How to read a thread dump, what each thread state looks like, how a deadlock is found, and a program that builds and detects one. |
+| 20 | [Non-blocking I/O in Java: NIO selectors, SelectionKey, epoll, kqueue and virtual threads](docs/chapters/20-nio-selectors.md) | Channels in non-blocking mode, selector key sets, the epoll, kqueue and Windows backends, wakeup, and how virtual threads park instead. |
 
 Each chapter ends with common misconceptions, a few self-check questions with answers, and references to the JLS, the JVM specification, JEPs and Oracle's guides.
 

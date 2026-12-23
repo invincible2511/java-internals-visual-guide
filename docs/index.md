@@ -32,6 +32,7 @@ It is written for backend engineers who use Java every day and want an accurate 
 | 17 | [How Java Flight Recorder works: thread-local buffers, chunks, custom events, RecordingFile and event streaming](chapters/17-java-flight-recorder.md) | JFR buffers and chunks, custom events, `RecordingFile` and `RecordingStream` |
 | 18 | [Off-heap memory in the JVM: direct buffers, Cleaner, memory-mapped files, Native Memory Tracking and why RSS exceeds -Xmx](chapters/18-off-heap-memory.md) | Direct buffers, `MaxDirectMemorySize`, `Cleaner`, `FileChannel.map`, NMT |
 | 19 | [Thread dumps and deadlock diagnosis in Java: Thread.State, jcmd Thread.print, ThreadMXBean.findDeadlockedThreads and virtual threads](chapters/19-thread-dumps-and-deadlocks.md) | `Thread.State`, `jcmd Thread.print`, lock lines, `ThreadMXBean`, `Thread.dump_to_file` |
+| 20 | [Non-blocking I/O in Java: NIO selectors, SelectionKey, epoll, kqueue and virtual threads](chapters/20-nio-selectors.md) | Selector, SelectionKey, interest and ready sets, epoll, kqueue, wakeup, virtual threads |
 
 ## Conventions
 

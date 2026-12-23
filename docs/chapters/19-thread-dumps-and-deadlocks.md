@@ -189,3 +189,5 @@ Use `jcmd <pid> Thread.dump_to_file <file>`, optionally with `-format=json`. `Th
 - [JEP 444: Virtual Threads (observability)](https://openjdk.org/jeps/444)
 - [`ThreadImpl.java` (`ThreadMXBean` implementation) source, OpenJDK 21](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/java.management/share/classes/sun/management/ThreadImpl.java)
 - [`HotSpotDiagnosticMXBean.java` (`dumpThreads`) source, OpenJDK 21](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/jdk.management/share/classes/com/sun/management/HotSpotDiagnosticMXBean.java)
+
+Next: [chapter 20](20-nio-selectors.md) covers non-blocking I/O with NIO selectors and how virtual threads park on blocking socket calls.
