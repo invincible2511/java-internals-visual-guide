@@ -21,13 +21,12 @@ Check everything before opening a pull request:
 
 ```bash
 ./scripts/run-examples.sh
-python -m venv .venv && .venv/bin/pip install -r requirements-docs.txt
-.venv/bin/mkdocs build --strict
+(cd website && npm ci && npm run build)
 ```
 
 ## Chapters
 
-Chapters live in `docs/chapters/` and are the single source for both GitHub and the documentation site. Each has front matter with a `title` and a `description` (under 160 characters), and the sections used throughout: explanation, at least one Mermaid diagram, the example and its output, Common misconceptions, Check yourself, References. Link to examples with full GitHub URLs so the links work on the site as well.
+Chapters live in `docs/chapters/` and are the single source for both GitHub and the documentation site. Each has front matter with a `title` and a `description` (under 160 characters), and the sections used throughout: explanation, at least one Mermaid diagram, the example and its output, Common misconceptions, Check yourself, References. Link to other chapters with relative `.md` links and to examples with full GitHub URLs, so the links work on GitHub and on the site. A new chapter needs no site configuration: the sidebar, numbering, social image and structured data come from the file name and front matter.
 
 ## Licensing
 

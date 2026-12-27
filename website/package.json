@@ -1,0 +1,18 @@
+{
+  "name": "java-internals-visual-guide-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node src/kit/prepare.mjs && astro dev",
+    "prepare-site": "node src/kit/prepare.mjs",
+    "build": "node src/kit/prepare.mjs && astro build && node src/kit/finish.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.4.0",
+    "@astrojs/starlight": "0.43.4",
+    "@beoe/rehype-mermaid": "0.4.2",
+    "astro": "7.5.3",
+    "playwright": "1.66.1"
+  }
+}

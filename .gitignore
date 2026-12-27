@@ -4,9 +4,6 @@ out/
 *.class
 *.log
 
-# Documentation site
-site/
-.venv/
 __pycache__/
 
 # Editors and OS

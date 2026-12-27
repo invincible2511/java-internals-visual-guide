@@ -1,0 +1,7 @@
+---
+import Default from '@astrojs/starlight/components/Header.astro';
+import ListToggle from './ListToggle.astro';
+---
+
+<Default><slot /></Default>
+{Astro.locals.starlightRoute.hasSidebar && <ListToggle />}

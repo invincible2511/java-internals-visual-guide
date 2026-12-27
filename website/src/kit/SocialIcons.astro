@@ -1,0 +1,11 @@
+---
+/** In the header, a star button replaces the plain GitHub icon. */
+import Star from './Star.astro';
+---
+
+<div class="wide"><Star /></div>
+
+<style>
+	.wide { display: none; }
+	@media (min-width: 50rem) { .wide { display: flex; } }
+</style>

@@ -1,0 +1,102 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+import guide from '../../guide.config.mjs';
+import { guides, origin } from './guides.mjs';
+import Star from './Star.astro';
+const chapter = /^chapters\//.test(Astro.locals.starlightRoute.id);
+const others = guides.filter((g) => g.repo !== guide.repo);
+---
+
+{
+	chapter && (
+		<aside class="thanks" aria-label="Support this guide">
+			<p>If this chapter helped, a star on GitHub helps other developers find the guide.</p>
+			<Star />
+		</aside>
+	)
+}
+<Default><slot /></Default>
+<nav class="family" aria-label="More visual guides">
+	<span>More visual guides:</span>
+	{others.map((g) => <a href={`${origin}/${g.repo}/`}>{g.name}</a>)}
+</nav>
+{guide.notice && <p class="license">{guide.notice}</p>}
+<p class="license">Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code MIT. By <a href={`https://github.com/invincible2511`}>Ajinkya Ashokrao Pawar</a>.</p>
+
+<script>
+	// Reading progress and read chapters. Stored only in this browser, per guide.
+	const key = `read:${location.pathname.split('/')[1]}`;
+	let read;
+	try {
+		read = new Set(JSON.parse(localStorage.getItem(key) ?? '[]'));
+	} catch {
+		read = new Set();
+	}
+	const mark = () => {
+		for (const a of document.querySelectorAll('.sidebar-content a[href], .sl-markdown-content ol > li > a:first-child')) {
+			if (read.has(new URL(a.href, location.href).pathname)) a.closest('li')?.setAttribute('data-read', '');
+		}
+		const list = document.querySelector(':root[data-has-hero] .sl-markdown-content ol');
+		if (list && read.size && !document.querySelector('.read-count')) {
+			const p = document.createElement('p');
+			p.className = 'read-count';
+			p.textContent = `You have read ${read.size} of ${list.children.length} chapters. Keep going.`;
+			list.before(p);
+		}
+	};
+	const bar = document.querySelector<HTMLElement>('.reading-progress span');
+	if (bar) {
+		const onScroll = () => {
+			const h = document.documentElement;
+			const max = h.scrollHeight - h.clientHeight;
+			const done = max > 0 ? Math.min(1, h.scrollTop / max) : 1;
+			bar.style.transform = `scaleX(${done})`;
+			if (done > 0.9 && !read.has(location.pathname)) {
+				read.add(location.pathname);
+				try {
+					localStorage.setItem(key, JSON.stringify([...read]));
+				} catch {}
+				mark();
+			}
+		};
+		addEventListener('scroll', onScroll, { passive: true });
+		onScroll();
+	}
+	mark();
+</script>
+
+<style>
+	.thanks {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem 1.5rem;
+		margin-block: 2rem 1.5rem;
+		padding: 1rem 1.25rem;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 0.75rem;
+		background: var(--sl-color-bg-nav);
+	}
+	.thanks p {
+		margin: 0;
+		color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-sm);
+	}
+	.family,
+	.license {
+		margin-top: 1.5rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1rem;
+	}
+	.license {
+		margin-top: 0.5rem;
+		display: block;
+	}
+	a {
+		color: var(--sl-color-text-accent);
+	}
+</style>

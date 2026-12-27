@@ -1,0 +1,233 @@
+/* Shared by all three guides. The accent comes from guide.config.mjs (generated/accent.css). */
+
+/* Calm palette: no pure white or pure black. Light mode is warm paper, dark mode a soft slate. */
+:root {
+	--sl-color-white: #eceef1;
+	--sl-color-gray-1: #dfe2e6;
+	--sl-color-gray-2: #c2c6cc;
+	--sl-color-gray-3: #8b919a;
+	--sl-color-gray-4: #555a63;
+	--sl-color-gray-5: #353941;
+	--sl-color-gray-6: #23262c;
+	--sl-color-black: #181a1f;
+	--sl-content-width: 46rem;
+	--sl-line-height: 1.75;
+}
+:root[data-theme='light'] {
+	--sl-color-white: #22211f;
+	--sl-color-gray-1: #2c2b29;
+	--sl-color-gray-2: #3d3c39;
+	--sl-color-gray-3: #5e5c58;
+	--sl-color-gray-4: #8f8c86;
+	--sl-color-gray-5: #cbc8c1;
+	--sl-color-gray-6: #ece9e3;
+	--sl-color-gray-7: #f4f2ee;
+	--sl-color-black: #fbfaf7;
+}
+
+/* Reading comfort: a little larger text, a measure of about 70 characters. */
+.sl-markdown-content {
+	font-size: 1.0625rem;
+}
+.sl-markdown-content :is(h2, h3) {
+	letter-spacing: -0.01em;
+}
+.sl-markdown-content h2 {
+	margin-top: 2.5rem;
+}
+.sl-markdown-content code:not(pre code) {
+	font-size: 0.9em;
+}
+
+/* Diagrams: one SVG per theme, rendered at build time. */
+figure.beoe {
+	margin-block: 1.75rem;
+	padding: 1.25rem;
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: 0.75rem;
+	background: var(--sl-color-bg-nav);
+	overflow-x: auto;
+	text-align: center;
+}
+figure.beoe svg {
+	height: auto;
+	margin-inline: auto;
+}
+:root[data-theme='light'] .beoe-dark,
+:root:not([data-theme='light']) .beoe-light {
+	display: none;
+}
+
+/* Check yourself: questions with hidden answers. */
+.sl-markdown-content details {
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: 0.5rem;
+	padding: 0.75rem 1rem;
+	margin-block: 0.75rem;
+}
+.sl-markdown-content details[open] {
+	background: var(--sl-color-bg-nav);
+}
+.sl-markdown-content summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+.sl-markdown-content details[open] > summary {
+	margin-bottom: 0.5rem;
+}
+
+/* Home page: the hero, then the chapter list from index.md drawn as a grid. */
+:root[data-has-hero] .hero {
+	padding-block: 4rem 2rem;
+	grid-template-columns: 1fr;
+}
+:root[data-has-hero] .hero > .stack {
+	max-width: 52rem;
+}
+:root[data-has-hero] .hero h1 {
+	font-size: clamp(2.25rem, 6vw, 3.75rem);
+	line-height: 1.05;
+	letter-spacing: -0.02em;
+}
+:root[data-has-hero] .hero .tagline {
+	font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+	max-width: 38rem;
+}
+:root[data-has-hero] .sl-markdown-content {
+	max-width: 72rem;
+	margin-inline: auto;
+}
+:root[data-has-hero] .sl-markdown-content > p {
+	max-width: 46rem;
+}
+:root[data-has-hero] .sl-markdown-content ol {
+	list-style: none;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+	gap: 1rem;
+	counter-reset: chapter;
+}
+:root[data-has-hero] .sl-markdown-content ol > li {
+	position: relative;
+	margin: 0;
+	padding: 1.25rem 1.25rem 1.25rem 4rem;
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: 0.75rem;
+	background: var(--sl-color-bg-nav);
+	color: var(--sl-color-gray-2);
+	font-size: var(--sl-text-sm);
+	counter-increment: chapter;
+	transition: border-color 0.15s;
+}
+:root[data-has-hero] .sl-markdown-content ol > li::before {
+	content: counter(chapter, decimal-leading-zero);
+	position: absolute;
+	left: 1.25rem;
+	top: 1.2rem;
+	font-family: var(--sl-font-mono);
+	font-weight: 700;
+	color: var(--sl-color-text-accent);
+}
+:root[data-has-hero] .sl-markdown-content ol > li > a:first-child {
+	display: block;
+	margin-bottom: 0.25rem;
+	font-size: var(--sl-text-base);
+	font-weight: 600;
+	color: var(--sl-color-white);
+	text-decoration: none;
+}
+:root[data-has-hero] .sl-markdown-content ol > li > a:first-child::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+:root[data-has-hero] .sl-markdown-content ol > li:hover {
+	border-color: var(--sl-color-accent);
+}
+:root[data-has-hero] .sl-markdown-content ol > li:has(a:focus-visible) {
+	outline: 2px solid var(--sl-color-accent);
+	outline-offset: 2px;
+}
+
+/* Focus and rhythm: where am I, how long is it, what comes next. */
+.kicker {
+	margin: 0 0 0.5rem;
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	color: var(--sl-color-text-accent);
+}
+.reading-progress {
+	position: fixed;
+	inset: 0 0 auto;
+	height: 3px;
+	z-index: 100;
+	pointer-events: none;
+}
+.reading-progress span {
+	display: block;
+	height: 100%;
+	background: var(--sl-color-accent);
+	transform: scaleX(0);
+	transform-origin: left;
+}
+.pagination-links a {
+	border-radius: 0.75rem;
+	padding: 1rem 1.25rem;
+	transition: border-color 0.15s;
+}
+.pagination-links a[rel='next'] {
+	border-color: var(--sl-color-accent);
+	background: var(--sl-color-accent-low);
+}
+.pagination-links a[rel='next']:hover,
+.pagination-links a[rel='prev']:hover {
+	border-color: var(--sl-color-accent-high);
+}
+.read-count {
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+	color: var(--sl-color-text-accent);
+}
+
+/* Read chapters: a quiet check, never a badge. */
+.sidebar-content li[data-read] > a::after {
+	content: '';
+	flex: none;
+	width: 0.85em;
+	height: 0.85em;
+	margin-inline-start: auto;
+	background: var(--sl-color-text-accent);
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.sidebar-content li[data-read] > a {
+	display: flex;
+	gap: 0.5rem;
+	align-items: center;
+}
+:root[data-has-hero] .sl-markdown-content ol > li[data-read]::before {
+	content: '';
+	width: 1.1em;
+	height: 1.1em;
+	margin-top: 0.15rem;
+	background: var(--sl-color-text-accent);
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* The chapter list can be hidden on wide screens: a narrow strip stays, so the text widens but never touches the edge. */
+@media (min-width: 50rem) {
+	:root { --list-bar: 3rem; --list-strip: 3.75rem; }
+	.page .sidebar-pane { inset-block-start: calc(var(--sl-nav-height) + var(--list-bar)); }
+	.page .sidebar-content { padding-top: 0.25rem; }
+	[data-list-hidden] .page .sidebar-pane { display: none; }
+	:root[data-list-hidden][data-has-sidebar] { --sl-content-inline-start: var(--list-strip); --sl-content-width: 56rem; }
+	:root[data-list-hidden][data-has-sidebar] .main-pane { padding-inline-start: 1rem; }
+}
+
+@media (max-width: 30rem) {
+	.site-title {
+		font-size: 1rem;
+	}
+}

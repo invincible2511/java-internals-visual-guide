@@ -1,0 +1,21 @@
+---
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+
+const { entry, id, sidebar } = Astro.locals.starlightRoute;
+const n = /^chapters\/(\d+)-/.exec(id)?.[1];
+const total = sidebar.find((e) => e.type === 'group' && e.label === 'Chapters')?.entries.length;
+const words = (entry.body ?? '').replace(/```[\s\S]*?```/g, ' ').split(/\s+/).filter(Boolean).length;
+const minutes = Math.max(1, Math.round(words / 200));
+---
+
+{
+	n && (
+		<>
+			<div class="reading-progress" aria-hidden="true"><span /></div>
+			<p class="kicker">
+				Chapter {Number(n)}{total ? ` of ${total}` : ''}<span aria-hidden="true"> · </span>{minutes} min read
+			</p>
+		</>
+	)
+}
+<Default />
