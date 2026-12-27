@@ -5,6 +5,14 @@ description: "JVM memory areas explained: heap, thread stacks, metaspace, code c
 
 # JVM memory areas explained: heap, stack, metaspace and object layout
 
+> [!TIP]
+> **In one minute**
+>
+> - A JVM uses several memory areas: a heap for objects shared by all threads, a stack per thread, and native memory for classes and compiled code.
+> - `-Xmx` limits only the heap, so the whole process routinely uses more memory than that number.
+> - Each object has a 12-byte header by default and is padded to a multiple of 8, so an `Integer` takes 16 bytes, not 4.
+> - So when you read an `OutOfMemoryError` or size a container, first work out which memory area is actually full.
+
 "Java memory" is not one thing. A running JVM uses several areas with different lifetimes and owners: one heap shared by all threads, one stack per thread, native memory for class metadata and compiled code, and more. Knowing which area a problem lives in is the first step in reading an `OutOfMemoryError`, sizing a container, or understanding why a process uses more memory than `-Xmx`.
 
 The JVM specification defines the areas abstractly. This chapter maps them to what HotSpot in JDK 21 actually does.

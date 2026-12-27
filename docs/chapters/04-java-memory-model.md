@@ -5,6 +5,14 @@ description: "Java memory model explained: happens-before, volatile, final field
 
 # Java memory model explained: happens-before, volatile and safe publication
 
+> [!TIP]
+> **In one minute**
+>
+> - When one thread changes a field, another thread may never see the change unless something orders the two. The demo loop here spins forever.
+> - The Java memory model calls that ordering "happens-before". `volatile`, locks, `Thread.start` and `join`, and concurrent collections all create it.
+> - `volatile` makes a write visible but does not make `count++` safe; use `AtomicLong`, `LongAdder` or a lock for that.
+> - So to share an object between threads, make it immutable with final fields (and do not let `this` escape the constructor), or hand it over through a volatile field, a lock or a concurrent collection.
+
 When one thread writes a field and another reads it, what is the reader guaranteed to see? Not "the latest value". Compilers reorder and cache, CPUs buffer stores, and the Java Memory Model (JMM, chapter 17 of the JLS) permits all of it unless the program establishes an ordering. The JMM is the contract that tells you which orderings you can rely on, and the tool it gives you is **happens-before**.
 
 ## Happens-before

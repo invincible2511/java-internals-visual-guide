@@ -5,6 +5,14 @@ description: "How Java code runs on the JVM: javac and bytecode, class loading a
 
 # How Java code runs: javac, bytecode, class loading and the JIT
 
+> [!TIP]
+> **In one minute**
+>
+> - Your Java code never runs as written: `javac` turns it into bytecode, a compact set of instructions that the JVM (Java virtual machine) runs.
+> - The JVM loads each class only when it is first needed, and starts running the bytecode right away in a slow interpreter.
+> - Methods that run often are compiled to fast machine code in the background (the JIT): quickly by C1 first, then carefully by C2.
+> - So slow first requests that later speed up are usually warm-up, not a bug. Measure speed with JMH, not a simple loop.
+
 Java source never runs directly. `javac` turns it into bytecode, the JVM loads that bytecode one class at a time, an interpreter starts executing it immediately, and the methods that turn out to be hot are compiled to machine code while the program runs. Most of the performance behaviour people find surprising (slow first requests, "warm-up", code that gets faster after a few seconds) comes from this pipeline.
 
 Everything here describes HotSpot, the JVM in OpenJDK and most commercial JDKs, as of JDK 21.

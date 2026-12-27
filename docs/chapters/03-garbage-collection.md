@@ -5,6 +5,14 @@ description: "How Java garbage collection works: reachability, generations, G1 r
 
 # How Java garbage collection works: generations, G1 and ZGC
 
+> [!TIP]
+> **In one minute**
+>
+> - The garbage collector (GC) frees memory held by objects your program can no longer reach, even objects that only point at each other.
+> - Most objects die young, so the heap is split into a young part that is cleaned often and cheaply, and an old part for survivors.
+> - G1 (usually the default) pauses threads briefly to copy live objects; ZGC does most of its work while your code runs, but needs spare CPU and memory.
+> - So if GC pauses hurt, read the `-Xlog:gc` output first. With ZGC, leave enough spare heap, or threads stall waiting for memory.
+
 A garbage collector finds the objects a program can no longer reach and reuses their memory. The questions that matter in practice are how it decides what is reachable, how much of that work stops the application (a pause), and how much CPU and spare memory it needs to keep up.
 
 This chapter is conceptual. Real collectors have many more phases and heuristics than shown here; diagrams are labelled as simplified where they leave out important detail.

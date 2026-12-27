@@ -10,6 +10,8 @@ Backend engineers who write Java every day and want an accurate mental model of 
 
 ## Chapters
 
+New here? Start with [How to read this guide](docs/how-to-read.md).
+
 | # | Chapter | In one line |
 |---|---------|-------------|
 | 1 | [How Java code runs: javac, bytecode, class loading and the JIT](docs/chapters/01-how-java-code-runs.md) | From source to bytecode to C1 and C2 machine code, watched through `javap` and `-XX:+PrintCompilation`. |

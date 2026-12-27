@@ -5,6 +5,14 @@ description: "How Method.invoke is implemented on method handles since JEP 416, 
 
 # How reflection, MethodHandles and VarHandles work: Method.invoke after JEP 416, invokeExact and VarHandle access modes
 
+> [!TIP]
+> **In one minute**
+>
+> - Reflection, method handles and VarHandles let code use methods and fields it only finds at run time. Since JDK 18, reflection runs on method handles.
+> - `Method.invoke` checks access and packs arguments into objects on every call. A method handle checks access once, when you look it up.
+> - A `VarHandle` reads or writes a field or array element with the memory ordering you pick per access, from plain up to volatile and compare-and-set.
+> - So for hot dynamic calls, look the handle up once, keep it in a `static final` field, and call `invokeExact` with the exact types.
+
 Chapter 11 showed that lambdas are linked through `invokedynamic` and method handles. This chapter looks at the same machinery from the API side. `java.lang.reflect.Method` lets code call a method it found at run time. `java.lang.invoke.MethodHandle` does the same with a typed, directly executable reference. `VarHandle` does it for fields and array elements, with the access modes of the Java memory model from chapter 4. Since JDK 18, the first one is implemented on top of the second. The programs below print the output shown. Structure and results are stable. Timings are not, and are labelled where they appear.
 
 ## Method.invoke on method handles

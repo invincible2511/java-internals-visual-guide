@@ -5,6 +5,14 @@ description: "How Java 21 lambdas and method references work: the lambda$ method
 
 # How Java lambdas work internally: invokedynamic, LambdaMetafactory and hidden classes
 
+> [!TIP]
+> **In one minute**
+>
+> - `javac` moves a lambda's body into a private `lambda$` method and puts an `invokedynamic` instruction (a call linked at run time) where the lambda was.
+> - The first time each lambda runs, the JDK generates a small hidden class for it, about a millisecond in the example; later runs take microseconds.
+> - In OpenJDK 21, a lambda that captures nothing is one shared object. One that captures values creates a new object each time, holding copies of them.
+> - One subtle difference: `obj::method` reads `obj` once, when the reference is made, but `() -> obj.method()` reads it on every call.
+
 A lambda expression looks like a short anonymous class, but `javac` does not compile it into one. It moves the body into a private method of the enclosing class and leaves an `invokedynamic` instruction where the expression was. The first time that instruction runs, the JDK generates a small class that implements the functional interface, defines it as a hidden class, and from then on uses it to produce the function objects. This chapter follows a lambda and a method reference through each step in OpenJDK 21: what `javac` writes, how the call site is linked, what the generated class holds, when the same object is reused, and how a lambda shows up in a stack trace. The generated class names and field names it shows are implementation details, not part of any API contract.
 
 ## What javac writes

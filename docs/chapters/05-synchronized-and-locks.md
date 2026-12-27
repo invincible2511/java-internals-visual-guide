@@ -5,6 +5,14 @@ description: "How synchronized works in Java: monitors, monitorenter bytecode, R
 
 # How synchronized and locks work in Java: monitors, ReentrantLock and contention
 
+> [!TIP]
+> **In one minute**
+>
+> - `synchronized` and locks let one thread at a time run a piece of code, and show its changes to the next thread that takes the lock.
+> - A lock that no other thread wants at that moment is cheap. Locks get slow when many threads want the same one and have to queue.
+> - `ReentrantLock` adds timeouts and interruptible waits. `AtomicLong` and `LongAdder` update a counter safely without any lock.
+> - So keep locked code short and free of I/O, and when a thread needs two locks, take them in the same order everywhere to avoid deadlock.
+
 Chapter 4 showed that threads need happens-before edges to see each other's writes. Locks provide those edges and also **mutual exclusion**: only one thread at a time runs the guarded code, so a read-modify-write sequence cannot be interleaved. This chapter covers the built-in monitor behind `synchronized`, the `java.util.concurrent.locks` alternatives, and what contention looks like.
 
 ## Monitors and `synchronized`

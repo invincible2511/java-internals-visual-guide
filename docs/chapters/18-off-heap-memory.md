@@ -5,6 +5,14 @@ description: "How direct ByteBuffers allocate native memory, how the MaxDirectMe
 
 # Off-heap memory in the JVM: direct ByteBuffers, MaxDirectMemorySize, Cleaner, memory-mapped files, Native Memory Tracking and why RSS exceeds Xmx
 
+> [!TIP]
+> **In one minute**
+>
+> - `-Xmx` limits only the heap. Thread stacks, metaspace, compiled code, GC data, direct buffers and mapped files all live outside it.
+> - A direct buffer's native memory is freed only after a GC finds the buffer object unreachable, so it can run out while the heap is mostly empty.
+> - Direct buffers are capped by `-XX:MaxDirectMemorySize` (by default the maximum heap size). Memory-mapped files do not count against that cap.
+> - So in a container, set `-Xmx` below the limit with room for the rest, reuse big direct buffers, and use Native Memory Tracking to see what grew.
+
 `-Xmx` limits the Java heap and nothing else. A running JVM also holds memory for thread stacks, metaspace, the JIT code cache, GC data structures, and memory that Java code asks for directly, such as direct buffers and mapped files. This chapter covers the part that application code controls (direct buffers and mapped files), how it is limited and freed, and how to see all of the JVM's native memory with Native Memory Tracking (NMT). The program prints the output shown.
 
 ## Where the memory goes

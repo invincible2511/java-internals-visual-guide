@@ -5,6 +5,14 @@ description: "How Java 21 stores strings: compact Latin-1 and UTF-16 encodings, 
 
 # How Java strings work internally: compact strings, the string pool, deduplication and concatenation
 
+> [!TIP]
+> **In one minute**
+>
+> - A string whose characters all fit in Latin-1 (English plus letters like é and ü) uses one byte per character; one € makes every character take two.
+> - String literals come from a shared pool, which is why `==` sometimes seems to work. `==` compares objects, so compare text with `equals`.
+> - With `-XX:+UseStringDeduplication`, the GC lets long-lived equal strings share one character array, which saves memory.
+> - So use `StringBuilder` in loops: each `s += "x"` copies everything built so far, and the cost grows with the square of the length.
+
 Strings are usually the most common objects on a Java heap, so the JDK and the JVM give them more special treatment than any other class: a storage format that adapts to the characters in each string, a pool of shared instances for literals, an optional GC feature that merges duplicate contents, and a concatenation operator whose implementation is chosen at run time. This chapter looks at each one in OpenJDK 21. The private field names it shows are implementation details, not part of the API contract.
 
 ## What a String object holds

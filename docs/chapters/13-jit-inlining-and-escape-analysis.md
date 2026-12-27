@@ -5,6 +5,14 @@ description: "How HotSpot C2 inlines hot methods, deoptimizes when a profile ass
 
 # How the HotSpot JIT inlines, deoptimizes and removes allocations: PrintInlining, made not entrant and escape analysis
 
+> [!TIP]
+> **In one minute**
+>
+> - C2, the JIT compiler for hot code, copies small methods into their callers (inlining), so small helper methods rarely cost anything once code is hot.
+> - C2 also bets on what it has seen, like one class at a call site. When a bet fails, it returns to the interpreter and recompiles.
+> - If an object never leaves a compiled method, C2 can skip the allocation and keep its fields in registers (escape analysis).
+> - So `made not entrant` in a compilation log is normal bookkeeping. Worry only when the same method shows it again and again.
+
 Chapter 1 showed that HotSpot compiles hot methods. This chapter looks at three things the optimizing compiler (C2) does with that freedom. It inlines small hot methods into their callers. It bets on what the profile saw, and throws the compiled code away when the bet fails, which is called deoptimization. And when an object never leaves the compiled method, it can skip the allocation entirely, which is escape analysis with scalar replacement. All three can be observed with flags and a counter, and the programs below print the output. The shape of the output is stable. The numbers, timestamps and compile ids are not.
 
 ## Inlining

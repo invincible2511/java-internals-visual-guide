@@ -5,6 +5,14 @@ description: "How JFR records events into thread-local and global buffers and fl
 
 # Java Flight Recorder internals: thread-local buffers, chunks, why overhead is low, custom events and event streaming
 
+> [!TIP]
+> **In one minute**
+>
+> - Java Flight Recorder (JFR) is the JVM's built-in black box: the JVM, the JDK and your own code record small typed events into a compact binary file.
+> - Each thread writes events into its own buffer with no lock and no disk I/O, and short events under a threshold are skipped, so overhead stays low.
+> - You can add your own events by extending `jdk.jfr.Event` and calling `commit()`, then read them from a file or stream them while the program runs.
+> - So the `default` settings, aimed at about one percent overhead, are made for production. Measure, and avoid stack traces on very frequent events.
+
 Earlier chapters used logging flags such as `-Xlog:gc` and `-Xlog:safepoint` to look inside the JVM. Those are text logs for one subsystem. Java Flight Recorder (JFR) is the JVM's built-in event recorder: the VM, the JDK libraries and your own code emit small typed events with a timestamp, a thread and optionally a stack trace, and JFR stores them in a compact binary file. It is open source and part of OpenJDK since JDK 11 ([JEP 328](https://openjdk.org/jeps/328)). This chapter explains how events get from a running thread into a file, why that is cheap enough to leave on in production, and how to define and read your own events. The program prints the output shown.
 
 ## What an event is

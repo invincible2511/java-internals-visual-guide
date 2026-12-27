@@ -5,6 +5,14 @@ description: "How to read a Java thread dump: what each Thread.State looks like,
 
 # Thread dumps and deadlock diagnosis in Java: Thread.State, jcmd Thread.print, jstack, ThreadMXBean.findDeadlockedThreads and virtual threads
 
+> [!TIP]
+> **In one minute**
+>
+> - A thread dump is a snapshot of what every thread is doing and which locks it holds or wants. Take one with `jcmd <pid> Thread.print`.
+> - `RUNNABLE` does not mean busy: a thread waiting on a socket is `RUNNABLE` too. Only waiting for `synchronized` shows as `BLOCKED`.
+> - A deadlock is a cycle of threads, each waiting for a lock another one holds. The process does not crash or log anything; it just hangs.
+> - So when a service hangs, take three dumps a few seconds apart. In JDK 21, use `jcmd <pid> Thread.dump_to_file` to see virtual threads too.
+
 A thread dump is a snapshot of what every thread in a JVM is doing and which locks it holds or wants. It is the first tool to reach for when a service hangs, stops responding or burns CPU. This chapter covers the thread states and how each looks in a dump, how a dump is taken, how to read the lock lines, how the JVM finds a deadlock, and how virtual threads appear. The program builds a deadlock and reads it through `ThreadMXBean`. The output shown is from that program.
 
 ## Thread states

@@ -7,6 +7,8 @@ description: "How Java and the JVM work, explained with diagrams and runnable Ja
 
 How Java and the JVM actually work, from `javac` to the JIT, from object headers to garbage collection, from `volatile` to virtual threads. Each chapter is a short explanation with diagrams, a small Java 21 program that shows the behaviour on your own machine, the misconceptions it clears up, and links to the specifications and JEPs behind it.
 
+New here? Start with [How to read this guide](how-to-read.md).
+
 It is written for backend engineers who use Java every day and want an accurate mental model of what happens underneath, without reading HotSpot source code. It is not a list of interview questions.
 
 ## Chapters

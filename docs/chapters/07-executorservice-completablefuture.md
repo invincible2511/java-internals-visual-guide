@@ -5,6 +5,14 @@ description: "How ExecutorService and CompletableFuture work in Java: ThreadPool
 
 # How ExecutorService and CompletableFuture work: threads, stages and errors
 
+> [!TIP]
+> **In one minute**
+>
+> - An `ExecutorService` decides which thread runs a task; a `CompletableFuture` chains steps that run when earlier work finishes.
+> - `newFixedThreadPool` queues work without limit, so under overload it grows memory and latency instead of refusing tasks.
+> - A task passed to `submit()` keeps its exception inside the `Future`. If nobody calls `get()`, the failure vanishes without a log line.
+> - `thenApply` runs on the thread that finished the previous step, or on yours, so pass an executor to an `...Async` method when the thread matters.
+
 An `ExecutorService` decides which thread runs a task and when. A `CompletableFuture` chains work that runs after other work finishes. Most bugs with them come from one of two questions having a surprising answer: which thread runs this code, and where did the exception go?
 
 ## ThreadPoolExecutor: how a task is placed

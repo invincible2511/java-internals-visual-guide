@@ -5,6 +5,14 @@ description: "Java 21 virtual threads explained: platform vs virtual threads, ca
 
 # Java virtual threads explained: carrier threads, mounting and pinning
 
+> [!TIP]
+> **In one minute**
+>
+> - Virtual threads (final in Java 21) are ordinary `Thread` objects that the JDK schedules, so thousands of blocking tasks need no big thread pool.
+> - When a virtual thread sleeps or waits for I/O, the JDK saves its stack to the heap, and its carrier (a real OS thread) runs another one.
+> - In JDK 21, blocking inside `synchronized` pins the virtual thread to its carrier, so the carrier waits too. JDK 24 removes the `synchronized` case.
+> - So use one virtual thread per task, cap database access with a connection pool or a `Semaphore`, and expect no speedup for CPU-heavy work.
+
 Virtual threads became a final feature in Java 21 (JEP 444). They are ordinary `java.lang.Thread` objects that the JDK, not the operating system, schedules. Blocking a virtual thread is cheap, so code can stay in the simple thread-per-request style and still handle many thousands of concurrent blocking operations. They do not make CPU-bound code faster.
 
 ## Platform threads and virtual threads

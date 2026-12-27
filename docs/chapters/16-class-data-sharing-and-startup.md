@@ -5,6 +5,14 @@ description: "How HotSpot class data sharing speeds up startup, what the default
 
 # Class Data Sharing and JVM startup: the default CDS archive, AppCDS, what is archived and a pointer to Project Leyden
 
+> [!TIP]
+> **In one minute**
+>
+> - Every JVM start parses and checks hundreds of classes. Class Data Sharing (CDS) saves that finished work in a file and maps it into memory next time.
+> - The JDK ships a default archive of its own classes and uses it automatically, so you already get part of the benefit.
+> - You can archive your own classes too: run once with `-XX:ArchiveClassesAtExit=app.jsa`, then start with `-XX:SharedArchiveFile=app.jsa`.
+> - So if startup time matters, try an application archive, and rebuild it when the JDK or class path changes. It does not speed up warmed-up code.
+
 Chapter 1 showed that a class goes through loading, linking and initialization before it can run, and chapter 13 showed that code starts out interpreted. A short-lived program or a freshly started service spends much of its first second on exactly this work, repeated for hundreds of classes that every Java program shares. Class Data Sharing (CDS) stores the result of that work in a file and maps the file into memory on the next start. This chapter explains what is in the file, how to make one for your own application, and how to see the effect in the class loading log. The program prints the output shown, and timings are labelled as machine dependent.
 
 ## The cost being avoided

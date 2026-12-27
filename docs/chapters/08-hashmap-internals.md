@@ -5,6 +5,14 @@ description: "How HashMap works internally in Java 21: hashing and buckets, load
 
 # How HashMap works internally in Java: buckets, resize, treeification and ConcurrentHashMap
 
+> [!TIP]
+> **In one minute**
+>
+> - A `HashMap` is an array of buckets: the key's `hashCode()` picks the bucket, and `equals` finds the entry inside it.
+> - With default settings, when the entries pass 75% of the bucket count, the array doubles and every entry is copied. `HashMap.newHashMap(n)` sizes it up front.
+> - If many keys land in one bucket, that bucket turns into a small tree so lookups stay fast; a good `hashCode` keeps that rare.
+> - So never let several threads write to a plain `HashMap`: entries go missing or threads loop forever. Use `ConcurrentHashMap` and its `merge` or `computeIfAbsent`.
+
 `HashMap` is an array of buckets. A key's hash code picks a bucket, and the bucket holds the entries whose hashes landed there. Everything else (resizing, the switch to trees, the advice about `hashCode` and `equals`) follows from keeping those buckets short. This chapter describes the OpenJDK 21 implementation; the field names and thresholds are implementation details, not part of the API contract.
 
 ## Finding a bucket

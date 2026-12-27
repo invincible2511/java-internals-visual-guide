@@ -5,6 +5,14 @@ description: "How Java NIO selectors work: channels in non-blocking mode, Select
 
 # Non-blocking I/O in Java: NIO selectors, SelectionKey, epoll, kqueue and virtual threads
 
+> [!TIP]
+> **In one minute**
+>
+> - Non-blocking I/O lets one thread look after many sockets: channel calls return at once, and a `Selector` asks the operating system which channels are ready.
+> - Each `SelectionKey` has an interest set (what you want to hear about) and a ready set (what is possible now). Remove each handled key yourself.
+> - The JDK uses `epoll` on Linux and `kqueue` on macOS, so the cost follows activity, not the number of open connections.
+> - So you have a choice: write the selector loop yourself, or use virtual threads with plain blocking calls and let the JDK run that loop for you.
+
 A thread that calls a blocking socket read waits until data arrives. To serve thousands of connections with few threads, Java offers a second model: put channels in non-blocking mode and let one thread ask the operating system which of them are ready. This chapter covers channels, the `Selector`, interest and ready sets, the OS backends, `wakeup()`, and how this differs from virtual threads, which keep the blocking style. The program runs one selector thread that echoes for five clients. The output shown is from that program.
 
 ## Channels in non-blocking mode

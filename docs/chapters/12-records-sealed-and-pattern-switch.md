@@ -5,6 +5,14 @@ description: "How Java 21 records, sealed interfaces and pattern-matching switch
 
 # How Java records, sealed types and pattern switch work internally: ObjectMethods, PermittedSubclasses and typeSwitch
 
+> [!TIP]
+> **In one minute**
+>
+> - A record is an ordinary final class. Its `equals`, `hashCode` and `toString` are each a single `invokedynamic` call that the JDK links at run time.
+> - A sealed type lists its allowed subtypes in the class file, and the JVM refuses to load any other class that tries to extend it.
+> - A pattern `switch` asks one JDK method for the index of the first matching case, then jumps straight to that case.
+> - So leave out `default` when switching over a sealed type: the compiler then flags every new subtype you forgot to handle, instead of hiding it.
+
 Records, sealed types and pattern-matching `switch` are three language features that were designed together, and in OpenJDK 21 each one compiles to something small and visible in the class file. A record is an ordinary final class with extra attributes and three methods that delegate to a bootstrap method. A sealed type is a class file attribute that the JVM checks when a subclass loads. A pattern `switch` is an `invokedynamic` that returns the index of the first matching case, followed by a plain `tableswitch`. This chapter reads each one with `javap` and runs two small programs that print the results. Method and bootstrap names come from OpenJDK 21 and are implementation details where the specifications do not name them.
 
 ## What a record compiles to

@@ -91,7 +91,7 @@ function numberChapters(sidebar) {
 		if (!n || e.attrs['data-title']) continue;
 		e.attrs['data-title'] = e.label;
 		// The sidebar shows the short title, the part before any colon.
-		e.label = `${Number(n)}. ${e.label.split(': ')[0]}`;
+		e.label = `${Number(n)}. ${e.label.split(/: | - /)[0]}`;
 	}
 }
 

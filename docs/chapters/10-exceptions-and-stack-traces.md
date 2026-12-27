@@ -5,6 +5,14 @@ description: "How Java 21 exceptions work: exception tables and finally in bytec
 
 # How Java exceptions work internally: exception tables, stack traces and their cost
 
+> [!TIP]
+> **In one minute**
+>
+> - A `try` block costs nothing when nothing is thrown. The JVM only looks up its handler table when an exception actually happens.
+> - The expensive part is creating the exception: its constructor records the whole call stack, so it costs more the deeper your code runs.
+> - When the JVM throws the same exception, such as `NullPointerException`, very often, the JIT compiler may reuse one object with no stack trace or message.
+> - So do not use exceptions for everyday control flow. If your logs show bare exceptions, find the earliest ones: they still carry the full trace.
+
 A `try` block adds no instructions to the path that does not throw. When something is thrown, the JVM looks for a handler in a table that `javac` wrote into each method, frame by frame. The exception object has a cost of its own: its constructor records the whole call stack, and printing or logging it turns that record into objects. This chapter follows an exception from `javac` to the log file in OpenJDK 21, then looks at the optimisation that makes stack traces disappear from production logs. The private fields and HotSpot internals it names are implementation details, not part of any API contract.
 
 ## Throwing and catching in bytecode

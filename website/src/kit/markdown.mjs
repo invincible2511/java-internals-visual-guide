@@ -67,10 +67,17 @@ function alertToAside(node) {
 	text.value = text.value.slice(m[0].length);
 	if (!text.value) first.children.shift();
 	if (!first.children.length) node.children.shift();
+	// A first paragraph that is only bold text ("**In one minute**") becomes the title.
+	let title = alertTitles[m[1]];
+	const lead = node.children[0];
+	if (lead?.type === 'paragraph' && lead.children.length === 1 && lead.children[0].type === 'strong') {
+		title = toText(lead);
+		node.children.shift();
+	}
 	const kind = alertKinds[m[1]];
-	node.data = { hName: 'aside', hProperties: { className: ['starlight-aside', `starlight-aside--${kind}`], ariaLabel: alertTitles[m[1]] } };
+	node.data = { hName: 'aside', hProperties: { className: ['starlight-aside', `starlight-aside--${kind}`], ariaLabel: title } };
 	node.children = [
-		{ type: 'paragraph', data: { hProperties: { className: ['starlight-aside__title'], ariaHidden: 'true' } }, children: [{ type: 'text', value: alertTitles[m[1]] }] },
+		{ type: 'paragraph', data: { hProperties: { className: ['starlight-aside__title'], ariaHidden: 'true' } }, children: [{ type: 'text', value: title }] },
 		{ type: 'asideContent', data: { hName: 'div', hProperties: { className: ['starlight-aside__content'] } }, children: node.children },
 	];
 }

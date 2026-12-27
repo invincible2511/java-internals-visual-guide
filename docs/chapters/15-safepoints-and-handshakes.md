@@ -5,6 +5,14 @@ description: "What a HotSpot safepoint is, how safepoint polls work in interpret
 
 # How safepoints and handshakes work: polls in compiled code, time to safepoint, counted loops and JEP 312
 
+> [!TIP]
+> **In one minute**
+>
+> - Some jobs, such as a full GC pause or a thread dump, need every Java thread stopped at a known safe spot, called a safepoint.
+> - Threads notice the request at cheap checks (polls) on method returns and loops. Everyone waits for the slowest thread, like a meeting waiting for a latecomer.
+> - Since JDK 10, handshakes let the JVM act on one thread at a time without stopping all the others.
+> - So if a pause is longer than your GC log explains, run with `-Xlog:safepoint` and compare `Reaching safepoint` with `At safepoint`.
+
 Many things in this guide need Java threads to be in a known, inspectable state: a stop-the-world garbage collection (chapter 3), deoptimization (chapter 13), a thread dump, a change to how a lock is represented (chapter 5). HotSpot gets that state by bringing threads to a safepoint. This chapter explains what that means, how a running thread notices the request, why one thread can make everyone wait, and how thread-local handshakes reduced how often all threads must stop. The programs print the output shown. Log lines carry timings and thread addresses, which are machine dependent and labelled where they appear.
 
 ## What a safepoint is
