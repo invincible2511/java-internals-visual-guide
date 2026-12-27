@@ -26,7 +26,7 @@ Check everything before opening a pull request:
 
 ## Chapters
 
-Chapters live in `docs/chapters/` and are the single source for both GitHub and the documentation site. Each has front matter with a `title` and a `description` (under 160 characters), and the sections used throughout: explanation, at least one Mermaid diagram, the example and its output, Common misconceptions, Check yourself, References. Link to other chapters with relative `.md` links and to examples with full GitHub URLs, so the links work on GitHub and on the site. A new chapter needs no site configuration: the sidebar, numbering, social image and structured data come from the file name and front matter.
+Chapters live in `docs/chapters/` and are the single source for both GitHub and the documentation site. Each has front matter with a `title` and a `description` (under 160 characters), right after the H1 an "In one minute" box (`> [!TIP]`, then `> **In one minute**`, then 3 or 4 plain-language bullets with the core idea and why it matters), and the sections used throughout: explanation, at least one Mermaid diagram, the example and its output, Common misconceptions, Check yourself, References. Link to other chapters with relative `.md` links and to examples with full GitHub URLs, so the links work on GitHub and on the site. A new chapter needs no site configuration: the sidebar, numbering, social image and structured data come from the file name and front matter.
 
 ## Licensing
 
