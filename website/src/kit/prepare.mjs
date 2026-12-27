@@ -25,6 +25,8 @@ fs.writeFileSync(path.join(gen, 'logo-dark.svg'), mark(dark.mid));
 fs.writeFileSync(path.join(gen, 'logo-light.svg'), mark(light.mid));
 fs.writeFileSync(path.join(root, 'public/favicon.svg'), mark(light.mid));
 
+const mascot = `data:image/svg+xml;base64,${fs.readFileSync(path.join(root, 'public/mascot.svg')).toString('base64')}`;
+
 const pages = [];
 (function scan(dir) {
 	for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -50,8 +52,9 @@ for (const file of pages) {
 	await page.setContent(`<!doctype html><html><body style="margin:0">
 <div style="width:1200px;height:630px;box-sizing:border-box;padding:72px 80px;background:#0f1216;color:#e8edf2;font-family:Inter,'Segoe UI',system-ui,sans-serif;display:flex;flex-direction:column;border-top:14px solid ${dark.mid}">
 <div style="display:flex;align-items:center;gap:18px;font-size:30px;color:#aab4bf">${mark(dark.mid).replace('<svg ', '<svg width="44" height="44" ')}<span>${esc(guide.title)}</span></div>
+<img src="${mascot}" style="position:absolute;top:62px;right:80px;height:150px">
 <div style="margin-top:auto;font-size:28px;font-weight:600;letter-spacing:.02em;color:${dark.high}">${kicker}</div>
-<div style="margin-top:14px;font-size:${title.length > 40 ? 62 : 76}px;font-weight:700;line-height:1.08;letter-spacing:-.01em">${esc(title)}</div>
+<div style="margin-top:14px;font-size:${title.length > 80 ? 46 : title.length > 40 ? 62 : 76}px;font-weight:700;line-height:1.08;letter-spacing:-.01em">${esc(title)}</div>
 <div style="margin-top:auto;font-size:24px;color:#8a96a3">invincible2511.github.io/${guide.repo}</div>
 </div></body></html>`);
 	fs.mkdirSync(path.dirname(out), { recursive: true });

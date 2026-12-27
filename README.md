@@ -80,5 +80,6 @@ Corrections, clearer explanations and better examples are welcome. See [CONTRIBU
 
 - Text and diagrams: [CC BY 4.0](LICENSE-TEXT)
 - Code in `examples/` and `scripts/`: [MIT](LICENSE-CODE)
+- Duke on the website: from the [OpenJDK Duke project](https://github.com/openjdk/duke), BSD license, with a light outline added
 
 Copyright (c) 2026 Ajinkya Ashokrao Pawar.

@@ -84,6 +84,22 @@ figure.beoe svg {
 :root[data-has-hero] .hero > .stack {
 	max-width: 52rem;
 }
+:root[data-has-hero] .hero > .hero-html {
+	width: auto;
+	margin-inline: auto;
+}
+:root[data-has-hero] .hero > .hero-html img {
+	height: 7rem;
+	width: auto;
+}
+@media (min-width: 50rem) {
+	:root[data-has-hero] .hero {
+		grid-template-columns: 1fr auto;
+	}
+	:root[data-has-hero] .hero > .hero-html img {
+		height: 14rem;
+	}
+}
 :root[data-has-hero] .hero h1 {
 	font-size: clamp(2.25rem, 6vw, 3.75rem);
 	line-height: 1.05;

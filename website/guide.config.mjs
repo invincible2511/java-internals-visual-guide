@@ -14,4 +14,10 @@ export default {
 		light: { low: '#fdebd9', mid: '#b4530f', high: '#6b2f05' },
 	},
 	sidebarExtra: [{ label: 'Start here', items: ['how-to-read', 'running-examples'] }],
+	// Shown in the home page hero and on social images. File: public/mascot.svg.
+	mascot: {
+		alt: 'Duke, the Java mascot',
+		credit:
+			'Duke, the Java mascot, comes from the <a href="https://openjdk.org/projects/duke/">OpenJDK Duke project</a> (BSD license), with a light outline added. Not affiliated with Oracle.',
+	},
 };

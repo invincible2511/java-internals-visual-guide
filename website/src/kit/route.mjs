@@ -30,6 +30,7 @@ export const onRequest = defineRouteMiddleware((context) => {
 		entry.data.hero = {
 			title: guide.heroTitle,
 			tagline: guide.tagline,
+			image: { html: `<img src="/${guide.repo}/mascot.svg" alt="${guide.mascot.alt}">` },
 			actions: [
 				{ text: 'Start with chapter 1', link: firstChapter(route.sidebar), icon: 'right-arrow', variant: 'primary' },
 			],
