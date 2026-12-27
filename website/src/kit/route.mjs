@@ -32,7 +32,6 @@ export const onRequest = defineRouteMiddleware((context) => {
 			tagline: guide.tagline,
 			actions: [
 				{ text: 'Start with chapter 1', link: firstChapter(route.sidebar), icon: 'right-arrow', variant: 'primary' },
-				{ text: 'Star on GitHub', link: `https://github.com/invincible2511/${guide.repo}`, icon: 'github', variant: 'minimal' },
 			],
 		};
 		ld(head, [

@@ -2,19 +2,9 @@
 import Default from '@astrojs/starlight/components/Footer.astro';
 import guide from '../../guide.config.mjs';
 import { guides, origin } from './guides.mjs';
-import Star from './Star.astro';
-const chapter = /^chapters\//.test(Astro.locals.starlightRoute.id);
 const others = guides.filter((g) => g.repo !== guide.repo);
 ---
 
-{
-	chapter && (
-		<aside class="thanks" aria-label="Support this guide">
-			<p>If this chapter helped, a star on GitHub helps other developers find the guide.</p>
-			<Star />
-		</aside>
-	)
-}
 <Default><slot /></Default>
 <nav class="family" aria-label="More visual guides">
 	<span>More visual guides:</span>
@@ -66,23 +56,6 @@ const others = guides.filter((g) => g.repo !== guide.repo);
 </script>
 
 <style>
-	.thanks {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.75rem 1.5rem;
-		margin-block: 2rem 1.5rem;
-		padding: 1rem 1.25rem;
-		border: 1px solid var(--sl-color-hairline);
-		border-radius: 0.75rem;
-		background: var(--sl-color-bg-nav);
-	}
-	.thanks p {
-		margin: 0;
-		color: var(--sl-color-gray-2);
-		font-size: var(--sl-text-sm);
-	}
 	.family,
 	.license {
 		margin-top: 1.5rem;
